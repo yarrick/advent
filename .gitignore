@@ -7,3 +7,6 @@
 input
 # haskell runtime stats
 .rts_stats*log
+# cabal build artifacts and ghc environment
+dist-newstyle/
+.ghc.environment.*

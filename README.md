@@ -1,15 +1,19 @@
 ## Solutions in haskell to adventofcode.com puzzles
 
-To build, run `make` followed by the two-digit number for the day.
+First, install dependencies and generate the GHC package environment from the repository root:
+
+```sh
+cabal update && cabal build
+```
+
+From a year directory , run `make` followed by the two-digit number for the day to build.
 To get the answer, execute the binary and send the input to stdin.
 
-### Required cabal libraries
-
-* arithmoi
-* cryptonite
-* matrix
-* sequence
-* vector
+The helper targets `make run` and `make test` will decide the day
+based on the latest updated `.hs` file.
+`make run` will fetch the puzzle input using
+[aoc-cli](https://github.com/scarvalhojr/aoc-cli), and `make test`
+will run the included example inputs.
 
 ### Benchmarks
 
