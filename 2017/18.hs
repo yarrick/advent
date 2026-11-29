@@ -38,7 +38,6 @@ parse part (op:loc:more)
     | op == "mod" = ModReg reg rreg
     | part == 1 && op == "rcv" = Recover reg
     | op == "rcv" = Receive reg
-    | op == "set" = Set reg num
     | op == "jgz" && immediate = JumpGZ reg num
     | op == "jgz" = JumpGZReg reg rreg
     where reg = head loc
