@@ -1,5 +1,4 @@
 import Data.List
-import Debug.Trace
 
 process ms = [show $ sum $ map pushed ms]
     where pushed (p,b,j) = minimum $ concatMap (push (p,b,j)) (bitlists (length b))
@@ -7,8 +6,7 @@ process ms = [show $ sum $ map pushed ms]
 push (pattern, buttons, _) presses
     | result 0 flips == pattern = [length $ filter id presses]
     | otherwise = []
-    where start = take (length pattern) $ cycle [False]
-          flips = sort $ concat $ map fst $ filter (\(b,p) -> p) $ zip buttons presses
+    where flips = concat $ map fst $ filter (\(b,p) -> p) $ zip buttons presses
           result n fs
             | n == (length pattern) = []
             | otherwise = (odd $ length match) : result (succ n) rest
