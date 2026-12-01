@@ -32,7 +32,7 @@ parse triplets (s:ss)
 process (triplets,args) = [show $ length $ filter (>=3) $ map (length.snd) matching,
                            show $ head $ foldl (execute opmap) [0,0,0,0] args]
   where matching = map (\(ir,a,or) -> (head a,matches ir a or)) triplets
-        opmap = map snd $ sortBy (\a b -> compare (fst a) (fst b)) $ deduce matching
+        opmap = map snd $ sortOn fst $ deduce matching
 
 main :: IO ()
 main = interact (unlines . process . (parse []) . lines)

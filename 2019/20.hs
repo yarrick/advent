@@ -40,7 +40,7 @@ update ms (lvl,(x,y)) maxval
     (targets,self) = getxy ms (lvl,(x,y)) ([],-1)
     cross = zip (repeat lvl) [(x-1,y), (x,y-1), (x+1,y), (x,y+1)] ++ targets
     neighbors = filter (\(_,(_,d)) -> d >= 0) $ zip cross (map (\pos -> getxy ms pos ([],-1)) cross)
-    bestnbr = sortBy (\(_,(_,a)) (_,(_,b)) -> compare a b) neighbors
+    bestnbr = sortOn (snd . snd) neighbors
     (pos,(tg,ndist)) = head bestnbr
     followups = map fst $ filter (\(_,(_,d)) -> d > (ndist+1)) neighbors
 

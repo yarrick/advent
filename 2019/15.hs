@@ -65,7 +65,7 @@ explore maze@(st,(x,y),m) n
   | otherwise = explore (walk bumped mindir True) (n-1)
   where bumped =  score $ bump (st,(x,y),setElem (getElem x y m) (x,y) m) 1
         target = filter (\(d,n) -> n == (-9)) $ zip [1..4] $ map (getstate bumped) [1,2,3,4]
-        mindir = fst $ head $ sortBy (\(a,b) (c,d) -> compare b d) $ filter (\(d,n) -> n >= 0) $ zip [1..4] $ map (getstate bumped) [1,2,3,4]
+        mindir = fst $ head $ sortOn snd $ filter (\(d,n) -> n >= 0) $ zip [1..4] $ map (getstate bumped) [1,2,3,4]
 
 mark :: Matrix a -> (Int,Int) -> a -> Matrix a
 mark m (x,y) val = setElem val (x,y) m

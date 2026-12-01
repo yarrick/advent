@@ -52,7 +52,7 @@ process rows = map (show.maximum) [map score paths, duopath (length valves) 0 sl
           sides = map (\p -> (score p, sort $ map fst p)) epaths
           pathlen (_,p) = length p
           slens = groupBy (\a b -> pathlen a == pathlen b) $
-                  sortBy (\a b -> compare (pathlen a) (pathlen b)) sides
+                  sortOn pathlen sides
 
 parse :: String -> (String,(Int,[String]))
 parse s = (w !! 1, (read $ filter isDigit $ w !! 4, map (filter isAlpha) $ drop 9 w))

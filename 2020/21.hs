@@ -41,7 +41,7 @@ deduce (known, foods)
 
 process :: [Ingredients] -> [String]
 process rows = [show $ length $ concat $ map fst leftover,
-                concat $ intersperse "," $ map fst $ sortBy (\(_,a) (_,b) -> compare a b) assigned]
+                concat $ intersperse "," $ map fst $ sortOn snd assigned]
     where (assigned, leftover) = deduce ([], rows)
 
 main :: IO ()

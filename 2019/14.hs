@@ -43,7 +43,7 @@ merge ((n,a):(m,b):xs)
   | a == b = merge $ (n+m,a):xs
   | otherwise = (n,a) : merge ((m,b):xs)
 
-trade elems swaps ranks = merge $ sortBy (\(_,a) (_,b) -> compare a b) $ elx ++ swap top swaps
+trade elems swaps ranks = merge $ sortOn snd $ elx ++ swap top swaps
   where top = topranked elems ranks
         elx = delete top elems
 

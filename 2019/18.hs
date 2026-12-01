@@ -39,7 +39,7 @@ update m (x,y)
     (mydoor,autokeys,self) = getxy m (x,y) ([],[],-1)
     cross = [(x-1,y), (x,y-1), (x+1,y), (x,y+1)]
     neighbors = filter (\(_,(_,_,d)) -> d >= 0) $ zip cross (map (\pos -> getxy m pos ([],[],-1)) cross)
-    bestnbr = sortBy (\(_,(_,_,a)) (_,(_,_,b)) -> compare a b) neighbors
+    bestnbr = sortOn (\(_,(_,_,a)) -> a) neighbors
     (pos,(doors,keys,ndist)) = head bestnbr
     followups = map fst $ filter (\(_,(_,_,d)) -> d > (ndist+1)) neighbors
 

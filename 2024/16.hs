@@ -10,8 +10,7 @@ type Path = (Int, S.Set Pos) -- score and seen cells. In list in Dir order
 process :: (Pos, Pos, M.Map Pos [Path]) -> [String]
 process (start, end, openmaze) = [show score, show $ length cells]
     where maze = M.insert (start) (zip [1000, 0, 1000, 99999] $ cycle [S.singleton start]) openmaze
-          (score,cells) = head $ sortBy smallest $ (paths maze $ S.singleton start) M.! end
-          smallest (a,_) (b,_) = compare a b
+          (score,cells) = head $ sortOn fst $ (paths maze $ S.singleton start) M.! end
 
 paths :: M.Map Pos [Path] -> S.Set Pos -> M.Map Pos [Path]
 paths maze cands

@@ -104,10 +104,7 @@ newgame :: Int -> Int -> Int -> Int -> Int -> Game
 newgame phealth pmana bhealth bdamage pen = Game { health = phealth, mana = pmana, armor = 0,
   penalty = pen, boss_health = bhealth, boss_damage = bdamage, effects = [], used_mana = 0, used_spells = [] }
 
-cheaper :: Game -> Game -> Ordering
-cheaper a b = compare (used_mana a) (used_mana b)
-
-run bhealth bdamage penalty = used_mana $ head $ sortBy cheaper $ playerround game
+run bhealth bdamage penalty = used_mana $ head $ sortOn used_mana $ playerround game
   where game = newgame 50 500 bhealth bdamage penalty
 
 process rows = map show [run hit dmg 0, run hit dmg 1]

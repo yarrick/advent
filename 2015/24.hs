@@ -18,7 +18,7 @@ combos limit prev (i:is)
 
 score :: [[Int]] -> (Int,Int)
 score b = (length b1, product b1)
-    where b1 = head $ sortBy (\x y -> compare (length x) (length y)) b
+    where b1 = head $ sortOn length b
 
 better :: (Int,Int,Int) -> [(Int,Int)] -> [(Int,Int)]
 better _ [] = []

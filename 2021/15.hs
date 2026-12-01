@@ -19,14 +19,13 @@ update :: Matrix Int -> Pos -> (M.Map Pos Int, [Pos], Int) -> (M.Map Pos Int, [P
 update a _ (b,[],n) = (b,[],n)
 update rs target (ss,pos:cs,curr)
     | pos == target && newsum < tval = (M.insert pos newsum ss, [], newsum)
-    | newsum < 99999 && newsum < cursum = update rs target (M.insert pos newsum ss, sortBy lower $ cs ++ npos, curr)
+    | newsum < 99999 && newsum < cursum = update rs target (M.insert pos newsum ss, sortOn prio $ cs ++ npos, curr)
     | otherwise = update rs target (ss, cs, curr)
     where rval = rs ! pos
           (npos,nvals) = unzip $ next rs ss pos
           cursum = M.findWithDefault 99999 pos ss
           newsum = rval + minimum nvals
           tval = M.findWithDefault 99999 target ss
-          lower a b = compare (prio a) (prio b)
           prio (a,b) = (M.findWithDefault 99999 (a,b) ss) + abs ((fst target) - a) + abs ((snd target) - b)
 
 solve :: Matrix Int -> Int

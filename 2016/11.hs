@@ -123,8 +123,7 @@ run paths
     where finished = filter isResult paths
           minFloors = minimum $ map numFloors paths
           minScore = minimum $ map score paths
-          cmpPath x y = compare (score x) (score y)
-          closeEnough x = take 10000 $ sortBy cmpPath $ filter (\p -> numFloors p <= (minFloors +1)) x
+          closeEnough x = take 10000 $ sortOn score $ filter (\p -> numFloors p <= (minFloors +1)) x
           stepped = closeEnough $ step $ closeEnough $ nubBy same paths
 
 process :: [String] -> [String]

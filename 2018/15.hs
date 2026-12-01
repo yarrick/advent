@@ -76,16 +76,16 @@ move clean me@(pos,kind,hp,ap) forces
           tsteps = dists world tgt
           moves = filter (\(p,l) -> l == pred dist) $ map (\p -> (p, tsteps ! p)) $ neighbors world pos
 
-unitcmp :: Unit -> Unit -> Ordering
-unitcmp (p1,_,_,_) (p2,_,_,_) = compare p1 p2
+unitpos :: Unit -> (Int,Int)
+unitpos (p,_,_,_) = p
 
 playRound :: Matrix Char -> ([Unit],[Unit]) -> ([Unit],[Unit])
-playRound _ ([], fought) = ([], sortBy unitcmp fought)
+playRound _ ([], fought) = ([], sortOn unitpos fought)
 playRound m (f:fs, fought)
     | kinds == 1 = (f:fs, fought)
     | null targets = playRound m (fs, moved:fought)
     | tToFight && thp <= ap = playRound m (excTgt fs, moved:fought)
-    | tToFight = playRound m (sortBy unitcmp $ (tp,tk,thp-ap,tap) : excTgt fs, moved:fought)
+    | tToFight = playRound m (sortOn unitpos $ (tp,tk,thp-ap,tap) : excTgt fs, moved:fought)
     | thp <= ap = playRound m (fs, moved : excTgt fought)
     | otherwise = playRound m (fs, moved : (tp,tk,thp-ap,tap) : excTgt fought)
     where kinds = length $ nub $ map (\(_,k,_,_) -> k) (f:fs++fought)
