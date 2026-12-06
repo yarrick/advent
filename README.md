@@ -54,7 +54,7 @@ Stats from single threaded runs on Ryzen AI 7 Pro 360 (from 2024).
 | 3  |  0.014s | 0.953s |
 | 4  |  0.201s | 0.135s |
 | 5  |  0.008s | 0.028s |
-| 6  |  0.009s |        |
+| 6  |  0.009s | 0.131s |
 | 7  |  0.009s |        |
 | 8  |  0.428s |        |
 | 9  |  0.155s |        |
